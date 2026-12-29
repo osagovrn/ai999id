@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy, useRef } from 'react';
 import { api } from './api.js';
 import { StaticNotice } from './components/StaticNotice.jsx';
 import { AtlasContext } from './context.js';
@@ -98,6 +98,11 @@ export default function App() {
   }, [selectedPid]);
   useEffect(()=>{
     window.scrollTo({ top:0, behavior:'instant' });
+  }, [route.key]);
+  const ymFirstRoute = useRef(true);
+  useEffect(()=>{
+    if (ymFirstRoute.current) { ymFirstRoute.current = false; return; }
+    if (typeof window.ym === 'function') window.ym(116268500, 'hit', window.location.href);
   }, [route.key]);
   useEffect(()=>{
     // Заголовок вкладки повторяет SEO-title, который сервер подставляет в
