@@ -1,0 +1,317 @@
+{
+  "checkedAt": "2026-12-28 20:43",
+  "result": "ok",
+  "source": "C:\\Users\\2020y\\Desktop\\Новая папка (3)\\ШКОЛА 2026 1 квартал\\ШКОЛА 2026 1 квартал",
+  "scale": 0.25,
+  "checks": {
+    "source_files": {
+      "ok": true,
+      "detail": "в папке 23 PDF, в manifest 23; списки совпадают: True"
+    },
+    "source_total": {
+      "ok": true,
+      "detail": "manifest.sourceTotal=473, сумма страниц комплектов=473"
+    },
+    "sets_hashes_and_pages": {
+      "ok": true,
+      "detail": "проверено 23 исходных PDF: SHA-256 и число страниц"
+    },
+    "volume_acts_pages": {
+      "ok": true,
+      "detail": "school-tom1-acts-demo.pdf: 5 стр. (в manifest 5)"
+    },
+    "volume_acts_sha256": {
+      "ok": true,
+      "detail": "school-tom1-acts-demo.pdf: SHA-256"
+    },
+    "volume_schemes_pages": {
+      "ok": true,
+      "detail": "school-tom2-schemes.pdf: 474 стр. (в manifest 474)"
+    },
+    "volume_schemes_sha256": {
+      "ok": true,
+      "detail": "school-tom2-schemes.pdf: SHA-256"
+    },
+    "volume_certificates_pages": {
+      "ok": true,
+      "detail": "school-tom3-certificates-demo.pdf: 2 стр. (в manifest 2)"
+    },
+    "volume_certificates_sha256": {
+      "ok": true,
+      "detail": "school-tom3-certificates-demo.pdf: SHA-256"
+    },
+    "combined_pages": {
+      "ok": true,
+      "detail": "сводная 481 стр.; сумма томов 481; в manifest 481"
+    },
+    "combined_sha256": {
+      "ok": true,
+      "detail": "school-id-full.pdf: SHA-256"
+    },
+    "combined_page_labels": {
+      "ok": true,
+      "detail": "сквозная нумерация страниц PDF: [{'startpage': 0, 'prefix': '', 'firstpagenum': 1, 'style': 'D'}]"
+    },
+    "tom2_equals_sources": {
+      "ok": true,
+      "detail": "постранично сверено 473 стр. исходников с томом 2; расхождений: 0"
+    },
+    "combined_equals_volumes": {
+      "ok": true,
+      "detail": "постранично сверено 481 стр. сводной с томами; расхождений: 0"
+    },
+    "demo_watermarks": {
+      "ok": true,
+      "detail": "проверено 16 сгенерированных страниц; без пометки: 0"
+    },
+    "tom2_bookmarks": {
+      "ok": true,
+      "detail": "закладок в томе 2: 24 (23 комплекта + заголовок тома)"
+    },
+    "combined_bookmarks": {
+      "ok": true,
+      "detail": "закладок в сводной: 31; структура совпадает с томами: True"
+    },
+    "inventory_covers_sets": {
+      "ok": true,
+      "detail": "в описи найдены все коды: True; отсутствуют: []"
+    },
+    "inventory_totals": {
+      "ok": true,
+      "detail": "итоговая страница: 23 комплекта, 473 стр., блоки А, Б, В, КПП, НСС"
+    },
+    "no_banned_terms": {
+      "ok": true,
+      "detail": "запрещённые упоминания в текстовом слое: 0"
+    },
+    "metadata_demo": {
+      "ok": true,
+      "detail": "title='AI-ИД · Школа — демонстрационный комплект, Тома 1–3'; subject='Демонстрационный пример; не официальная исполнительная документация'"
+    }
+  },
+  "sets": [
+    {
+      "file": "1022-1-АВК.А.pdf",
+      "code": "1022-1-АВК",
+      "block": "А",
+      "system": "АВК",
+      "pages": 11,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АОВ1Б.pdf",
+      "code": "1022-1-АОВ1",
+      "block": "Б",
+      "system": "АОВ",
+      "pages": 44,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АОВ2А.pdf",
+      "code": "1022-1-АОВ2",
+      "block": "А",
+      "system": "АОВ",
+      "pages": 23,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АОВ3В.pdf",
+      "code": "1022-1-АОВ3",
+      "block": "В",
+      "system": "АОВ",
+      "pages": 18,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АПС1Б.pdf",
+      "code": "1022-1-АПС1",
+      "block": "Б",
+      "system": "АПС",
+      "pages": 31,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АПС2А.pdf",
+      "code": "1022-1-АПС2",
+      "block": "А",
+      "system": "АПС",
+      "pages": 19,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-АПС3В.pdf",
+      "code": "1022-1-АПС3",
+      "block": "В",
+      "system": "АПС",
+      "pages": 21,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-ОС1.Б.pdf",
+      "code": "1022-1-ОС1",
+      "block": "Б",
+      "system": "ОС",
+      "pages": 29,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-ОС2.А.pdf",
+      "code": "1022-1-ОС2",
+      "block": "А",
+      "system": "ОС",
+      "pages": 17,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-ОС3.В.pdf",
+      "code": "1022-1-ОС3",
+      "block": "В",
+      "system": "ОС",
+      "pages": 14,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СО1Б.pdf",
+      "code": "1022-1-СО1",
+      "block": "Б",
+      "system": "СО",
+      "pages": 29,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СО2А.pdf",
+      "code": "1022-1-СО2",
+      "block": "А",
+      "system": "СО",
+      "pages": 19,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СО3В.pdf",
+      "code": "1022-1-СО3",
+      "block": "В",
+      "system": "СО",
+      "pages": 21,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СОТ1Б.pdf",
+      "code": "1022-1-СОТ1",
+      "block": "Б",
+      "system": "СОТ",
+      "pages": 20,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СОТ2А.pdf",
+      "code": "1022-1-СОТ2",
+      "block": "А",
+      "system": "СОТ",
+      "pages": 14,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СОТ3В.pdf",
+      "code": "1022-1-СОТ3",
+      "block": "В",
+      "system": "СОТ",
+      "pages": 14,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СС1Б.pdf",
+      "code": "1022-1-СС1",
+      "block": "Б",
+      "system": "СС",
+      "pages": 35,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СС2А.pdf",
+      "code": "1022-1-СС2",
+      "block": "А",
+      "system": "СС",
+      "pages": 26,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-1-СС3В.pdf",
+      "code": "1022-1-СС3",
+      "block": "В",
+      "system": "СС",
+      "pages": 26,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-2-АПС.pdf",
+      "code": "1022-2-АПС",
+      "block": "КПП",
+      "system": "АПС",
+      "pages": 9,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-2-ОС.pdf",
+      "code": "1022-2-ОС",
+      "block": "КПП",
+      "system": "ОС",
+      "pages": 11,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-2-СС.pdf",
+      "code": "1022-2-СС",
+      "block": "КПП",
+      "system": "СС",
+      "pages": 13,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    },
+    {
+      "file": "1022-НСС.pdf",
+      "code": "1022-НСС",
+      "block": "НСС",
+      "system": "НСС",
+      "pages": 9,
+      "sha256_matches_manifest": true,
+      "pages_match_manifest": true
+    }
+  ],
+  "errors": [],
+  "elapsedSec": 81.7,
+  "summary": {
+    "sets": 23,
+    "sourcePages": 473,
+    "volumes": {
+      "acts": 5,
+      "schemes": 474,
+      "certificates": 2
+    },
+    "combinedPages": 481,
+    "comparedSourcePages": 473,
+    "comparedCombinedPages": 481,
+    "bookmarksCombined": 31,
+    "sizeMB": 181.9
+  }
+}

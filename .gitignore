@@ -1,0 +1,31 @@
+# зависимости и сборка
+node_modules/
+dist/
+.vite/
+
+# локальные сборки PDF и состояние (PDF тяжёлые, не для git)
+runtime/builds/
+runtime/tom1-builds/
+runtime/tom2-builds/
+runtime/tom3-builds/
+runtime/qa-downloads/
+runtime/state.json
+
+# Два больших демо-PDF (>100 МБ, лимит GitHub на файл): хранятся на сервере
+# в data/school/ и монтируются в контейнер; в git не коммитятся.
+data/school/school-id-full.pdf
+data/school/school-tom2-schemes.pdf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# служебное
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,432 @@
+{
+  "base": "http://127.0.0.1:8787",
+  "site": "https://ai999id.ru",
+  "checks": [
+    {
+      "name": "robots.txt 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "robots.txt text/plain",
+      "ok": true,
+      "detail": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "robots: Allow / и Disallow /api/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: Sitemap указан и ведёт на сайт",
+      "ok": true,
+      "detail": "t\nAllow: /\nDisallow: /api/\n\nUser-agent: cohere-ai\nAllow: /\nDisallow: /api/\n\nUser-agent: Scrapy\nAllow: /\nDisallow: /api/\n\nUser-agent: DataForSeoBot\nAllow: /\nDisallow: /api/\n\nUser-agent: PetalBot\nAllow: /\nDisallow: /api/\n\nSitemap: https://ai999id.ru/sitemap.xml\n"
+    },
+    {
+      "name": "robots: группа Yandex с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: группа Googlebot с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: группа GPTBot с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: группа OAI-SearchBot с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: группа ClaudeBot с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots: группа PerplexityBot с Allow: /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "sitemap.xml application/xml",
+      "ok": true,
+      "detail": "application/xml; charset=utf-8"
+    },
+    {
+      "name": "sitemap содержит /",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /projects",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /tom1",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /tom2",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /tom3",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /audit",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /library",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /archive",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /projects/school",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap: loc абсолютные",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: canonical абсолютный на /",
+      "ok": true,
+      "detail": "https://ai999id.ru/"
+    },
+    {
+      "name": "/: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/tom1: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: canonical абсолютный на /tom1",
+      "ok": true,
+      "detail": "https://ai999id.ru/tom1"
+    },
+    {
+      "name": "/tom1: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/tom1: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom1: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/tom2: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: canonical абсолютный на /tom2",
+      "ok": true,
+      "detail": "https://ai999id.ru/tom2"
+    },
+    {
+      "name": "/tom2: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/tom2: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom2: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/tom3: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: canonical абсолютный на /tom3",
+      "ok": true,
+      "detail": "https://ai999id.ru/tom3"
+    },
+    {
+      "name": "/tom3: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/tom3: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/tom3: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "og-image.jpg 200 image/jpeg",
+      "ok": true,
+      "detail": "200 image/jpeg"
+    },
+    {
+      "name": "og-image.jpg непустая (>50 КБ)",
+      "ok": true,
+      "detail": "191668 байт"
+    },
+    {
+      "name": "технический том: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "технический том: noindex, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "технический том: canonical на /tom3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "объект /projects/school: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "объект: title с названием",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "объект: canonical на /projects/school",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "неизвестный URL: 404",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "неизвестный URL: title «Страница не найдена»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "неизвестный URL: noindex, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "несуществующий ассет: 404",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "/api/projects: 200 + X-Robots-Tag noindex",
+      "ok": true,
+      "detail": "200 noindex, nofollow"
+    },
+    {
+      "name": "/api/projects: JSON",
+      "ok": true,
+      "detail": "application/json"
+    },
+    {
+      "name": "index: статический h1 в #root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index: ссылки на разделы в fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "React title /",
+      "ok": true,
+      "detail": "AI-ИД — исполнительная документация под ключ"
+    },
+    {
+      "name": "React title /tom3",
+      "ok": true,
+      "detail": "Том 3. Сертификаты и паспорта по реестру | AI-ИД"
+    },
+    {
+      "name": "React title /projects/school",
+      "ok": true,
+      "detail": "Школа 2026 — объект ИД | AI-ИД"
+    },
+    {
+      "name": "React title /projects/school/volumes/certificates",
+      "ok": true,
+      "detail": "Сертификаты и паспорта · Школа 2026 — AI-ИД"
+    },
+    {
+      "name": "браузер: 0 ошибок консоли",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "без JS: виден h1 fallback",
+      "ok": true,
+      "detail": "AI-ИД — исполнительная документация под ключ"
+    },
+    {
+      "name": "без JS: ссылки fallback видны",
+      "ok": true,
+      "detail": "7 ссылок"
+    }
+  ],
+  "ok": true
+}

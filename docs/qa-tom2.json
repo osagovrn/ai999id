@@ -1,0 +1,124 @@
+{
+  "steps": [
+    {
+      "name": "fixtures",
+      "stamp": "stamp-source.jpg",
+      "pdfs": [
+        "01_Схема_АОВ.pdf",
+        "02_План_Вентиляция.pdf",
+        "03_Схема_с_поворотом.pdf",
+        "04_Без_штампа.pdf",
+        "05_Схема_с_сеткой.pdf"
+      ],
+      "seconds": 1.94
+    },
+    {
+      "name": "signatory_parse",
+      "both": [
+        "Иванов И.И.",
+        "Петров П.П."
+      ],
+      "one": [
+        "Сидоров С.С.",
+        ""
+      ]
+    },
+    {
+      "name": "stamp_analyze",
+      "size": [
+        1830,
+        641
+      ],
+      "skew": -3.2,
+      "transparent": 89.4,
+      "org": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «СтроиПроект»",
+      "inn": "3662123456",
+      "engine": "Tesseract"
+    },
+    {
+      "name": "api_errors",
+      "checked": 3
+    },
+    {
+      "name": "build_grid",
+      "seconds": 3.13,
+      "pages": 7,
+      "stamps": {
+        "found": 4,
+        "replaced": 4,
+        "gridFallback": true,
+        "fit": "contain",
+        "pages": 4
+      },
+      "warnings": 2
+    },
+    {
+      "name": "volume_pdf_zip",
+      "pdf_bytes": 2264813,
+      "zip_bytes": 2433383,
+      "zip_entries": 7
+    },
+    {
+      "name": "build_stretch_one_signer",
+      "pages": 4,
+      "stamps": {
+        "found": 2,
+        "replaced": 2,
+        "gridFallback": false,
+        "fit": "stretch",
+        "pages": 2
+      },
+      "made_by": "Сидоров Сидор Сидорович",
+      "checked_by": "(пусто)"
+    },
+    {
+      "name": "ui_nav_home",
+      "url": "http://127.0.0.1:8787/tom2",
+      "title": "Том 2. Исполнительные схемы — замена штампов | AI-ИД"
+    },
+    {
+      "name": "ui_nav_object",
+      "url": "http://127.0.0.1:8787/tom2"
+    },
+    {
+      "name": "ui_flow",
+      "result": "7 стр. · 5 PDF · заменено штампов: 4",
+      "quality": "ПРОВЕРКА КАЧЕСТВА",
+      "contents": 7,
+      "files": 5
+    },
+    {
+      "name": "ui_mobile",
+      "overflow": 0,
+      "smallTaps": 0,
+      "formCols": 2,
+      "baCols": 1
+    },
+    {
+      "name": "ui_tablet_360",
+      "tablet": {
+        "overflow": 0,
+        "compact": true,
+        "barW": 900,
+        "cards": [
+          443,
+          443,
+          443,
+          443
+        ]
+      },
+      "narrow360": 0
+    }
+  ],
+  "summary": {
+    "pages": 7,
+    "stamps": {
+      "found": 4,
+      "replaced": 4,
+      "gridFallback": true,
+      "fit": "contain",
+      "pages": 4
+    },
+    "quality": 100
+  }
+}

@@ -1,0 +1,35 @@
+# AI-ИД · ai999id.ru
+# Caddy сам получает и продлевает HTTPS-сертификаты Let's Encrypt.
+# Порт 8787 наружу не публикуется: к приложению ходит только Caddy.
+
+ai999id.ru {
+	encode zstd gzip
+
+	# Служебная документация API не нужна публично.
+	@docs path /api/docs* /api/openapi.json
+	route @docs {
+		respond 404
+	}
+
+	request_body {
+		max_size 80MB
+	}
+
+	reverse_proxy app:8787
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output file /data/access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}
+
+www.ai999id.ru {
+	redir https://ai999id.ru{uri} permanent
+}

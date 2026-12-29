@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+    image: ${APP_IMAGE:-ai-id-site:local}
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      EASYOCR_MODEL_DIR: /models/easyocr
+      SITE_URL: ${SITE_URL:-https://ai999id.ru}
+      YANDEX_VERIFICATION: ${YANDEX_VERIFICATION:-}
+      GOOGLE_VERIFICATION: ${GOOGLE_VERIFICATION:-}
+      TOM1_OLLAMA_URL: ${TOM1_OLLAMA_URL:-}
+    volumes:
+      - runtime:/app/runtime
+      # Демо-PDF (включая два больших файла, которых нет в git) лежат на сервере.
+      - ./data:/app/data:ro
+    expose:
+      - "8787"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  runtime:
+  caddy_data:
+  caddy_config:
