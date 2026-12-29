@@ -234,6 +234,11 @@ def _easy_reader():
             return _EASY_READER
         _EASY_TRIED = True
         try:
+            # Бюджетные хостинги (например, Render Free: 512 МБ RAM) не тянут
+            # torch+EasyOCR. Флаг переводит таблицы/штампы на резервный
+            # Tesseract и снижает потребление памяти; по умолчанию EasyOCR включён.
+            if os.environ.get("OCR_DISABLE_EASYOCR", "").strip().lower() in ("1", "true", "yes", "on"):
+                raise OcrError("EasyOCR отключён переменной OCR_DISABLE_EASYOCR")
             import easyocr
             candidates: list[Path] = []
             env_dir = os.environ.get("EASYOCR_MODEL_DIR", "").strip()

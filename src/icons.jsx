@@ -32,6 +32,10 @@ const paths = {
   box: 'M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18m8-14-8 5-8-5m8 5v9',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v5m0-8.2v.2',
   compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm4.5-14.5-2.7 6.1-6.3 2.9 2.7-6.1 6.3-2.9Z'
+  ,phone: 'M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z'
+  ,send: 'm22 2-7 20-4-9-9-4 20-7Z M22 2 11 13'
+  ,chat: 'M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z'
+  ,mail: 'M4 5h16v14H4V5Zm0 0 8 7 8-7'
 };
 
 export function Icon({ name, size = 20, strokeWidth = 1.6, className = '', fill = 'none', style }) {

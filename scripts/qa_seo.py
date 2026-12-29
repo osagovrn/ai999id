@@ -65,7 +65,7 @@ def main() -> int:
     check("sitemap.xml 200", st == 200, f"status {st}")
     check("sitemap.xml application/xml", "xml" in hd.get("content-type", ""), hd.get("content-type", ""))
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-    for need in ("/", "/projects", "/tom1", "/tom2", "/tom3", "/audit", "/library", "/archive", "/projects/school"):
+    for need in ("/", "/projects", "/tom1", "/tom2", "/tom3", "/audit", "/library", "/archive", "/services", "/privacy", "/projects/school"):
         check(f"sitemap содержит {need}", any(l.rstrip("/") == (SITE + need).rstrip("/") for l in locs), locs[:3])
     check("sitemap: loc абсолютные", all(l.startswith(("http://", "https://")) for l in locs) and bool(locs))
 
@@ -75,6 +75,8 @@ def main() -> int:
         "/tom1": "Том 1. Акты и ведомости — AI-сборка | AI-ИД",
         "/tom2": "Том 2. Исполнительные схемы — замена штампов | AI-ИД",
         "/tom3": "Том 3. Сертификаты и паспорта по реестру | AI-ИД",
+        "/services": "Услуги и стоимость исполнительной документации — AI-ИД",
+        "/privacy": "Политика обработки персональных данных — AI-ИД",
     }
     for path, title in expected.items():
         st, hd, body = fetch(path)

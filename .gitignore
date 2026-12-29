@@ -10,6 +10,8 @@ runtime/tom2-builds/
 runtime/tom3-builds/
 runtime/qa-downloads/
 runtime/state.json
+runtime/leads.jsonl
+runtime/leads-*.jsonl
 
 # Два больших демо-PDF (>100 МБ, лимит GitHub на файл): хранятся на сервере
 # в data/school/ и монтируются в контейнер; в git не коммитятся.

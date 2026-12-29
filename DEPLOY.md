@@ -87,6 +87,13 @@ SITE_URL=https://ai999id.ru
 APP_IMAGE=ghcr.io/ваш-логин/ai999id:latest
 YANDEX_VERIFICATION=
 GOOGLE_VERIFICATION=
+# Заявки: письмо из формы открывается в почте посетителя; для автоматической
+# отправки заполните Telegram-бота или SMTP Яндекса (пароль приложения).
+LEAD_EMAIL_TO=yvwvy@ya.ru
+LEAD_SMTP_USER=
+LEAD_SMTP_PASSWORD=
+LEAD_TELEGRAM_BOT_TOKEN=
+LEAD_TELEGRAM_CHAT_ID=
 ```
 
 4. Положите два больших PDF в `data/school/` (через `scp` с локального компьютера):

@@ -8,9 +8,13 @@ import mimetypes
 import os
 import re
 import shutil
+import smtplib
 import time
+import urllib.error
+import urllib.request
 import uuid
 from datetime import datetime
+from email.message import EmailMessage
 from pathlib import Path
 from typing import List, Optional
 from zoneinfo import ZoneInfo
@@ -79,6 +83,7 @@ TOM3_BUILDS.mkdir(parents=True, exist_ok=True)
 BY_ID = {p["id"]: p for p in DATA}
 VOL_ORDER = ["acts", "schemes", "certificates"]
 MAX_KEEP = 12
+LEADS_FILE = RUNTIME / "leads.jsonl"
 
 def now_msk():
     return datetime.now(MSK)
@@ -99,6 +104,81 @@ def save_state(state):
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 normalize_state = lambda s: save_state(s)
+
+
+def _lead_clean(value, limit: int = 500) -> str:
+    """Строка заявки без управляющих символов и с ограничением длины."""
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(value or "")).strip()
+    return text[:limit]
+
+
+def _lead_text(lead: dict) -> str:
+    return "\n".join([
+        "Заявка с сайта AI-ИД",
+        f"Дата: {lead['createdAt']}",
+        f"Услуга: {lead['topic']}",
+        f"Имя: {lead['name']}",
+        f"Телефон: {lead['phone']}",
+        f"Email: {lead['email'] or '—'}",
+        f"Компания: {lead['company'] or '—'}",
+        f"Объект: {lead['object'] or '—'}",
+        "",
+        "Задача:",
+        lead["message"] or "—",
+    ])
+
+
+def _notify_lead(lead: dict, text: str) -> bool:
+    """Отправить заявку в Telegram и/или на email, если заданы переменные окружения.
+
+    Каналы независимы: ошибка одного не мешает другому. Без настроек заявка
+    всё равно сохраняется в runtime/leads.jsonl, а посетитель отправляет письмо
+    из своего почтового клиента (mailto на yvwvy@ya.ru).
+    """
+    sent = False
+    token = (os.environ.get("LEAD_TELEGRAM_BOT_TOKEN") or "").strip()
+    chat_id = (os.environ.get("LEAD_TELEGRAM_CHAT_ID") or "").strip()
+    if token and chat_id:
+        try:
+            req = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data=json.dumps({"chat_id": chat_id, "text": text[:4000], "disable_web_page_preview": True}).encode("utf-8"),
+                headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                sent = 200 <= resp.status < 300 or sent
+        except Exception as exc:  # noqa: BLE001
+            print(f"[leads] Telegram не отправлен: {type(exc).__name__}: {exc}")
+
+    user = (os.environ.get("LEAD_SMTP_USER") or "").strip()
+    password = (os.environ.get("LEAD_SMTP_PASSWORD") or "").strip()
+    if user and password:
+        host = (os.environ.get("LEAD_SMTP_HOST") or "smtp.yandex.ru").strip()
+        try:
+            port = int(os.environ.get("LEAD_SMTP_PORT") or "465")
+        except ValueError:
+            port = 465
+        to = (os.environ.get("LEAD_EMAIL_TO") or "yvwvy@ya.ru").strip()
+        try:
+            msg = EmailMessage()
+            msg["Subject"] = f"Заявка AI-ИД — {lead['topic']} — {lead['name']}"
+            msg["From"] = user
+            msg["To"] = to
+            if lead["email"]:
+                msg["Reply-To"] = lead["email"]
+            msg.set_content(text)
+            if port == 465:
+                with smtplib.SMTP_SSL(host, port, timeout=20) as smtp:
+                    smtp.login(user, password)
+                    smtp.send_message(msg)
+            else:
+                with smtplib.SMTP(host, port, timeout=20) as smtp:
+                    smtp.starttls()
+                    smtp.login(user, password)
+                    smtp.send_message(msg)
+            sent = True
+        except Exception as exc:  # noqa: BLE001
+            print(f"[leads] email не отправлен: {type(exc).__name__}: {exc}")
+    return sent
 
 app = FastAPI(title="AI-ИД", version="0.1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
 app.add_middleware(SelectiveGZip, minimum_size=1024, compresslevel=6)
@@ -146,6 +226,46 @@ def asset_path(value: str) -> Path:
 @app.get("/api/health")
 def health():
     return {"ok": True, "name": "AI-ИД", "time": now_msk().isoformat(timespec="seconds")}
+
+
+@app.post("/api/leads")
+def create_lead(payload: dict):
+    """Заявка со страницы услуг. Сохраняется на сервере и, если настроены
+    Telegram/SMTP, сразу отправляется владельцу. Исходные документы не принимаются."""
+    if not isinstance(payload, dict):
+        raise HTTPException(400, "Некорректный запрос")
+    # Honeypot: скрытое поле заполняют только боты.
+    if str(payload.get("website") or "").strip():
+        return {"ok": True, "stored": False, "notified": False}
+    name = _lead_clean(payload.get("name"), 120)
+    phone = _lead_clean(payload.get("phone"), 80)
+    if not name or not phone:
+        raise HTTPException(422, "Укажите имя и телефон")
+    if payload.get("consent") is not True:
+        raise HTTPException(422, "Нужно согласие на обработку персональных данных")
+    lead = {
+        "createdAt": now_msk().isoformat(timespec="seconds"),
+        "name": name,
+        "phone": phone,
+        "email": _lead_clean(payload.get("email"), 160),
+        "company": _lead_clean(payload.get("company"), 200),
+        "object": _lead_clean(payload.get("object"), 300),
+        "topic": _lead_clean(payload.get("topic"), 120) or "Заявка",
+        "message": _lead_clean(payload.get("message"), 4000),
+        "source": _lead_clean(payload.get("source"), 80) or "services-page",
+    }
+    text = _lead_text(lead)
+    stored = False
+    try:
+        RUNTIME.mkdir(exist_ok=True)
+        with LEADS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(lead, ensure_ascii=False) + "\n")
+        stored = True
+    except Exception as exc:  # noqa: BLE001
+        print(f"[leads] не удалось сохранить: {type(exc).__name__}: {exc}")
+    notified = _notify_lead(lead, text)
+    return {"ok": True, "stored": stored, "notified": notified,
+            "message": "Заявка принята. Свяжемся с вами в рабочее время."}
 
 
 @app.get("/api/projects")
@@ -550,6 +670,13 @@ SEO_PAGES = {
     "/archive": ("Архив сборок исполнительной документации — AI-ИД",
                  "История собранных комплектов ИД: независимые тома 1–3, сводные PDF, скачивание и проверка "
                  "состава. Демо-архив AI-ИД."),
+    "/services": ("Услуги и стоимость исполнительной документации — AI-ИД",
+                  "Исполнительная документация под ключ — 50 000 ₽ за объект. Бесплатная консультация и аудит "
+                  "документов. Исправления по вине заказчика — 1 000 ₽ за каждое. Требования к исходным данным "
+                  "и заявка на сайте."),
+    "/privacy": ("Политика обработки персональных данных — AI-ИД",
+                 "Политика обработки персональных данных сайта AI-ИД: какие данные собираются через форму "
+                 "заявки, цели обработки, срок хранения и отзыв согласия."),
 }
 VOLUME_META = {
     "acts": ("Акты и ведомости", "/tom1"),
@@ -701,7 +828,8 @@ def sitemap_xml(request: Request):
     today = now_msk().strftime("%Y-%m-%d")
     entries = [("/", "1.0", "weekly"), ("/projects", "0.9", "weekly"),
                ("/tom1", "0.9", "weekly"), ("/tom2", "0.9", "weekly"), ("/tom3", "0.9", "weekly"),
-               ("/audit", "0.7", "monthly"), ("/library", "0.7", "monthly"), ("/archive", "0.6", "weekly")]
+               ("/audit", "0.7", "monthly"), ("/library", "0.7", "monthly"), ("/archive", "0.6", "weekly"),
+               ("/services", "1.0", "weekly"), ("/privacy", "0.2", "yearly")]
     for pr in DATA:
         entries.append((f"/projects/{pr['id']}", "0.8", "weekly"))
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',

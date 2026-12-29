@@ -250,7 +250,7 @@ python scripts\verify_school_id.py
 
 ## SEO: Яндекс, Google, ИИ-поиск
 
-- **Мета-теги по маршрутам.** В `index.html` — базовые `title`, `description`, `keywords`, `author`, `copyright`, `robots` (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`), Open Graph и Twitter (`summary_large_image`). Сервер (`server/main.py`, SEO-блок) для каждого маршрута подставляет уникальные `title`, `description`, `robots`, абсолютный `canonical`, `og:title/description/url/image`, `twitter:title/description/image` и JSON-LD (`WebSite`, `Organization`, `WebPage`). Маршруты: `/`, `/projects`, `/projects/{id}`, `/tom1`, `/tom2`, `/tom3`, `/audit`, `/library`, `/archive`.
+- **Мета-теги по маршрутам.** В `index.html` — базовые `title`, `description`, `keywords`, `author`, `copyright`, `robots` (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`), Open Graph и Twitter (`summary_large_image`). Сервер (`server/main.py`, SEO-блок) для каждого маршрута подставляет уникальные `title`, `description`, `robots`, абсолютный `canonical`, `og:title/description/url/image`, `twitter:title/description/image` и JSON-LD (`WebSite`, `Organization`, `WebPage`). Маршруты: `/`, `/projects`, `/projects/{id}`, `/tom1`, `/tom2`, `/tom3`, `/audit`, `/library`, `/archive`, `/services`, `/privacy`.
 - **OG-картинка.** `public/og-image.jpg` (1200×630, ~187 КБ) — превью для соцсетей и мессенджеров.
 - **`robots.txt` — динамический** (`GET /robots.txt`): `User-agent: * → Allow: /, Disallow: /api/`; отдельные группы Allow для Яндекса (Yandex, YandexBot, YandexImages), Google (Googlebot, Googlebot-Image, Google-Extended) и ИИ-сервисов: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, CCBot, Bytespider, Amazonbot, Applebot, Applebot-Extended, meta-externalagent, cohere-ai, Scrapy, DataForSeoBot, PetalBot. Внизу — `Sitemap: <домен>/sitemap.xml`. Статический `public/robots.txt` удалён.
 - **`sitemap.xml` — динамический** (`GET /sitemap.xml`): главная, `/projects`, `/tom1`–`/tom3`, `/audit`, `/library`, `/archive` и по одному `/projects/{id}` из `server/data/projects.json`; `lastmod` — сегодняшняя дата по Москве, `changefreq`/`priority` заданы.
@@ -269,6 +269,16 @@ python scripts\verify_school_id.py
 - **GitHub Pages не подходит для полной версии:** Pages отдаёт только статику, а сборка актов/OCR/PDF и `/api/projects` работают на Python-сервере. Для публикации нужен Docker-хост.
 - **Два больших демо-PDF** (`data/school/school-id-full.pdf`, `data/school/school-tom2-schemes.pdf`, ~180 МБ каждый) не коммитятся в GitHub из-за лимита 100 МБ на файл; на сервере они кладутся в `data/school/` и монтируются в контейнер. Остальные функции работают без них.
 - **Файлы деплоя:** `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `requirements.txt`, `.env.example`, `.github/workflows/*`, `DEPLOY.md` — пошаговая инструкция с DNS Beget, командами сервера, GHCR и проверкой.
+
+## Услуги, заявки и монетизация
+
+- **Страница `/services`** — коммерческое предложение: исполнительная документация под ключ **50 000 ₽**, бесплатная консультация, бесплатный аудит документов, исправления по вине заказчика **1 000 ₽ за каждое**. Перечислены требования к исходным данным: проекты в PDF/AutoCAD, образец акта от надзора с реквизитами принимающих сторон, данные и реквизиты сдающей стороны, список материалов из проекта/сметы/спецификации.
+- **Контакты:** телефон и WhatsApp/Telegram +7 950 767-85-75 (Евгений), email `yvwvy@ya.ru`. Кнопки «Услуги и цены» добавлены в «Срочную помощь» на главной, в меню и подвал.
+- **Форма заявки** на `/services`: имя, телефон, email, компания, объект, услуга, задача, обязательное согласие. На статическом хостинге форма открывает почтовую программу с готовым письмом на `yvwvy@ya.ru`; на сервере заявка дополнительно отправляется в `POST /api/leads` и сохраняется в `runtime/leads.jsonl` (не коммитится, содержит ПДн посетителей).
+- **Автоматические уведомления (опционально):** Telegram — `LEAD_TELEGRAM_BOT_TOKEN` + `LEAD_TELEGRAM_CHAT_ID`; email — `LEAD_SMTP_HOST` (по умолчанию `smtp.yandex.ru`), `LEAD_SMTP_PORT` (465), `LEAD_SMTP_USER`, `LEAD_SMTP_PASSWORD` (пароль приложения Яндекса, не обычный пароль), `LEAD_EMAIL_TO` (по умолчанию `yvwvy@ya.ru`). Без настроек заявки сохраняются и отправляются через почтовый клиент посетителя.
+- **`/privacy`** — политика обработки персональных данных для формы заявки. Перед онлайн-оплатой её нужно дополнить условиями платёжного сервиса; для продаж юрлицам потребуются счёт/оферта и статус (самозанятый/ИП/ООО).
+- **Аналитика** намеренно не подключена: для Яндекс.Метрики нужен ID счётчика и cookie-уведомление; после настройки добавить в `index.html` и цели на отправку заявки/клик по телефону.
+- SEO: `/services` и `/privacy` включены в `SEO_PAGES` и `sitemap.xml`; title/description/canonical заданы.
 
 ## Структура
 
@@ -289,10 +299,10 @@ id-site/
     App.jsx, main.jsx, api.js, context.js, useMedia.js, icons.jsx, Brand.jsx, styles.css
     components/Layout.jsx, States.jsx (+ неиспользуемые старые компоненты)
     pages/Home.jsx, Projects.jsx, Project.jsx, Volume.jsx, Audit.jsx,
-          Library.jsx, Archive.jsx, Tom1AI.jsx
+          Library.jsx, Archive.jsx, Services.jsx, Privacy.jsx, Tom1AI.jsx
   server/main.py, server/make_seed.py, server/data/projects.json
   scripts/build_school_demo.py, verify_school_id.py, qa_screens.py, qa_flows.py,
-          qa_tom1.py, qa_tom1_ocr.py, qa_acts_engine.py, make_tom1_lamps.py, make_previews.py
+          qa_tom1.py, qa_tom1_ocr.py, qa_acts_engine.py, qa_seo.py, qa_services.py, make_tom1_lamps.py, make_previews.py
   docs/reference/   исходные референсы, tom1-lamps-off.jpg / tom1-lamps-on.jpg, overlay-boxes.json
   docs/screens/     актуальные скриншоты школы
   docs/qa-report.json, docs/qa-flows.json

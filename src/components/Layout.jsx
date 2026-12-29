@@ -6,6 +6,7 @@ import { BrandMark } from '../Brand.jsx';
 const NAV = [
   ['/', 'Пульт', 'home'],
   ['/projects', 'Объекты', 'projects'],
+  ['/services', 'Услуги и стоимость', 'services'],
   ['/audit', 'ИИ-аудит', 'audit'],
   ['/library', 'Методика', 'library'],
   ['/archive', 'Архив', 'archive'],
@@ -135,6 +136,7 @@ export function Footer() {
         <div className="footer-col">
           <span className="footer-col-title">Пульт</span>
           <a href="/" onClick={go('/')}>Командный центр</a>
+          <a href="/services" onClick={go('/services')}>Услуги и стоимость</a>
           <a href="/projects" onClick={go('/projects')}>Объекты</a>
           <a href="/audit" onClick={go('/audit')}>ИИ-аудит</a>
         </div>
@@ -148,6 +150,7 @@ export function Footer() {
           <span>Документы не передаются третьим лицам</span>
           <span>PDF собираются на сервере AI-ИД</span>
           <span>Демо-пример · школа 2026</span>
+          <a href="mailto:yvwvy@ya.ru">yvwvy@ya.ru</a>
         </div>
       </div>
       <div className="footer-bottom">

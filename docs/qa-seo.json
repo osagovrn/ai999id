@@ -103,6 +103,16 @@
       "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
     },
     {
+      "name": "sitemap содержит /services",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
+      "name": "sitemap содержит /privacy",
+      "ok": true,
+      "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
+    },
+    {
       "name": "sitemap содержит /projects/school",
       "ok": true,
       "detail": "['https://ai999id.ru/', 'https://ai999id.ru/projects', 'https://ai999id.ru/tom1']"
@@ -313,6 +323,106 @@
       "detail": ""
     },
     {
+      "name": "/services: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/services: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: canonical абсолютный на /services",
+      "ok": true,
+      "detail": "https://ai999id.ru/services"
+    },
+    {
+      "name": "/services: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/services: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/privacy: title серверный",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: description непустой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: robots index, follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: canonical абсолютный на /privacy",
+      "ok": true,
+      "detail": "https://ai999id.ru/privacy"
+    },
+    {
+      "name": "/privacy: og:image абсолютный",
+      "ok": true,
+      "detail": "https://ai999id.ru/og-image.jpg"
+    },
+    {
+      "name": "/privacy: twitter large image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: JSON-LD WebSite/Organization/WebPage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: JSON-LD — валидный JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy: X-Robots-Tag отсутствует",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "og-image.jpg 200 image/jpeg",
       "ok": true,
       "detail": "200 image/jpeg"
@@ -425,7 +535,7 @@
     {
       "name": "без JS: ссылки fallback видны",
       "ok": true,
-      "detail": "7 ссылок"
+      "detail": "8 ссылок"
     }
   ],
   "ok": true

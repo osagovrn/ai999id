@@ -12,6 +12,8 @@ const Volume = lazy(() => import('./pages/Volume.jsx'));
 const Audit = lazy(() => import('./pages/Audit.jsx'));
 const Library = lazy(() => import('./pages/Library.jsx'));
 const Archive = lazy(() => import('./pages/Archive.jsx'));
+const Services = lazy(() => import('./pages/Services.jsx'));
+const Privacy = lazy(() => import('./pages/Privacy.jsx'));
 const Tom1AI = lazy(() => import('./pages/Tom1AI.jsx'));
 const Tom2AI = lazy(() => import('./pages/Tom2AI.jsx'));
 const Tom3AI = lazy(() => import('./pages/Tom3AI.jsx'));
@@ -30,6 +32,8 @@ function parsePath(pathname) {
   else if (parts[0] === 'audit') route = { name:'audit', pid:parts[1], key:p, path:p };
   else if (parts[0] === 'library') route = { name:'library', key:p, path:p };
   else if (parts[0] === 'archive') route = { name:'archive', key:p, path:p };
+  else if (parts[0] === 'services') route = { name:'services', key:p, path:p };
+  else if (parts[0] === 'privacy') route = { name:'privacy', key:p, path:p };
   else if (parts[0] === 'tom1') route = { name:'tom1', key:p, path:p };
   else if (parts[0] === 'tom2') route = { name:'tom2', key:p, path:p };
   else if (parts[0] === 'tom3') route = { name:'tom3', key:p, path:p };
@@ -44,6 +48,8 @@ const TITLES = {
   audit:'ИИ-аудит исполнительной документации — AI-ИД',
   library:'Методика и нормативы исполнительной документации — AI-ИД',
   archive:'Архив сборок исполнительной документации — AI-ИД',
+  services:'Услуги и стоимость исполнительной документации — AI-ИД',
+  privacy:'Политика обработки персональных данных — AI-ИД',
   tom1:'Том 1. Акты и ведомости — AI-сборка | AI-ИД',
   tom2:'Том 2. Исполнительные схемы — замена штампов | AI-ИД',
   tom3:'Том 3. Сертификаты и паспорта по реестру | AI-ИД',
@@ -159,6 +165,8 @@ export default function App() {
   else if (route.name === 'audit') page = <Audit/>;
   else if (route.name === 'library') page = <Library/>;
   else if (route.name === 'archive') page = <Archive/>;
+  else if (route.name === 'services') page = <Services/>;
+  else if (route.name === 'privacy') page = <Privacy/>;
   else if (route.name === 'tom1') page = <Tom1AI/>;
   else if (route.name === 'tom2') page = <Tom2AI/>;
   else if (route.name === 'tom3') page = <Tom3AI/>;

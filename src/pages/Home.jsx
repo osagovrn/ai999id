@@ -160,6 +160,7 @@ function HomeHelp({ compact = false }) {
           <a className="home-help-phone" href="tel:+79507678575" aria-label="Позвонить Евгению: +7 950 767-85-75">+7 950 767-85-75</a>
         </span>
         <span className="home-help-name">Евгений</span>
+        <a className="home-help-more" href="/services">Услуги и цены →</a>
       </div>
       <div className="home-help-sections">
         <b>Разделы:</b>

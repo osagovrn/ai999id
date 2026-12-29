@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "/services 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "/services title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services canonical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/services description",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "/privacy title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap: /services",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap: /privacy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "leads: без имени/телефона — 422",
+      "ok": true,
+      "detail": "422 {'detail': 'Укажите имя и телефон'}"
+    },
+    {
+      "name": "leads: без согласия — 422",
+      "ok": true,
+      "detail": "422 {'detail': 'Нужно согласие на обработку персональных данных'}"
+    },
+    {
+      "name": "leads: honeypot не сохраняется",
+      "ok": true,
+      "detail": "200 {'ok': True, 'stored': False, 'notified': False}"
+    },
+    {
+      "name": "leads: валидная заявка принимается",
+      "ok": true,
+      "detail": "200 {'ok': True, 'stored': True, 'notified': False, 'message': 'Заявка принята. Свяжемся с вами в рабочее время.'}"
+    },
+    {
+      "name": "leads: файл заявок создан",
+      "ok": true,
+      "detail": "C:\\Users\\2020y\\Documents\\deepseek-harness\\default-workspace\\id-site\\runtime\\leads.jsonl"
+    },
+    {
+      "name": "leads: заявка записана",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "leads: пароль/секреты не пишутся",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: h1",
+      "ok": true,
+      "detail": "Исполнительная документация под ключ."
+    },
+    {
+      "name": "UI desktop: цена 50 000 ₽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: цена 1 000 ₽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: бесплатные консультация и аудит",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: требования к проектам/акту/материалам",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: email и телефон",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: ссылки WhatsApp/Telegram/tel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: форма с полями",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "UI desktop: нет горизонтального переполнения",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "UI desktop: 0 ошибок консоли",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI desktop: валидация пустой формы",
+      "ok": true,
+      "detail": "Укажите имя."
+    },
+    {
+      "name": "UI mobile: h1",
+      "ok": true,
+      "detail": "Исполнительная документация под ключ."
+    },
+    {
+      "name": "UI mobile: цена 50 000 ₽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: цена 1 000 ₽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: бесплатные консультация и аудит",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: требования к проектам/акту/материалам",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: email и телефон",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: ссылки WhatsApp/Telegram/tel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: форма с полями",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "UI mobile: нет горизонтального переполнения",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "UI mobile: 0 ошибок консоли",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI mobile: валидация пустой формы",
+      "ok": true,
+      "detail": "Укажите имя."
+    }
+  ]
+}
