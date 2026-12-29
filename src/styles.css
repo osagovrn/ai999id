@@ -1817,17 +1817,17 @@ img{max-width:100%}
 }
 
 /* ─── Акция: ИД под ключ до 14 января ─── */
-.promo-bar{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;max-width:100%;box-sizing:border-box;padding:9px 16px;border:1px solid rgba(240,214,155,.55);border-radius:999px;background:linear-gradient(90deg,rgba(213,177,106,.24),rgba(133,94,42,.34));color:var(--text);font-size:11.5px;line-height:1.35;text-decoration:none;box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);pointer-events:auto;animation:promoPulse 2.4s ease-in-out infinite}
+.promo-bar{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 12px;max-width:100%;box-sizing:border-box;padding:12px 20px;border:1px solid #d5b16a;border-radius:999px;background:linear-gradient(180deg,#211d15 0%,#0e0d0a 100%);color:var(--text);font-size:13px;line-height:1.35;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.1);pointer-events:auto;animation:promoPulse 2.4s ease-in-out infinite}
 .promo-bar:hover,.promo-bar:focus-visible{filter:brightness(1.12);color:var(--text)}
-.promo-label{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#f0dda9,#cba768);color:#2b2114;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
-.promo-text{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 6px;color:var(--text-2);font-weight:550}
-.promo-text b{color:var(--gold-hi);font-weight:750}
-.promo-more{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap;border-bottom:1px solid rgba(240,214,155,.5)}
-.promo-bar--compact{font-size:10.5px;padding:8px 12px;gap:6px 8px;border-radius:14px}
+.promo-label{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:linear-gradient(180deg,#f6dda0,#c79b53);color:#1a140b;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.promo-text{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 6px;color:#f2e5c9;font-weight:650}
+.promo-text b{color:#ffe1a0;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.promo-more{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#f0d69b;white-space:nowrap;border-bottom:1px solid rgba(240,214,155,.65)}
+.promo-bar--compact{font-size:11.5px;padding:10px 14px;gap:7px 9px;border-radius:14px}
 .compact-hud .promo-bar{margin:6px auto 2px}
 @keyframes promoPulse{
-  0%,100%{border-color:rgba(240,214,155,.5);box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
-  50%{border-color:rgba(255,231,184,.95);box-shadow:0 7px 28px rgba(213,177,106,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+  0%,100%{border-color:#d5b16a;box-shadow:0 12px 30px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.1)}
+  50%{border-color:#ffe7b8;box-shadow:0 12px 36px rgba(213,177,106,.32),0 0 0 1px rgba(255,231,184,.35),inset 0 1px 0 rgba(255,255,255,.16)}
 }
 @media (prefers-reduced-motion:reduce){
   .promo-bar{animation:none}
