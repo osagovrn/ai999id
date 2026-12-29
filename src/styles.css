@@ -1815,6 +1815,23 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   .drawer-nav a.nav-blink,.footer-col a.footer-blink{animation:none}
 }
+
+/* ─── Акция: ИД под ключ до 14 января ─── */
+.promo-bar{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;max-width:100%;box-sizing:border-box;padding:9px 16px;border:1px solid rgba(240,214,155,.55);border-radius:999px;background:linear-gradient(90deg,rgba(213,177,106,.24),rgba(133,94,42,.34));color:var(--text);font-size:11.5px;line-height:1.35;text-decoration:none;box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);pointer-events:auto;animation:promoPulse 2.4s ease-in-out infinite}
+.promo-bar:hover,.promo-bar:focus-visible{filter:brightness(1.12);color:var(--text)}
+.promo-label{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#f0dda9,#cba768);color:#2b2114;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.promo-text{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 6px;color:var(--text-2);font-weight:550}
+.promo-text b{color:var(--gold-hi);font-weight:750}
+.promo-more{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap;border-bottom:1px solid rgba(240,214,155,.5)}
+.promo-bar--compact{font-size:10.5px;padding:8px 12px;gap:6px 8px;border-radius:14px}
+.compact-hud .promo-bar{margin:6px auto 2px}
+@keyframes promoPulse{
+  0%,100%{border-color:rgba(240,214,155,.5);box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
+  50%{border-color:rgba(255,231,184,.95);box-shadow:0 7px 28px rgba(213,177,106,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+}
+@media (prefers-reduced-motion:reduce){
+  .promo-bar{animation:none}
+}
 .services-page a{color:var(--gold)}
 .services-page a.btn{color:#2b2114}
 .services-page a.btn-ghost{color:var(--text)}

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useAtlas } from '../context.js';
 import { Icon, Sparkle, Lamp } from '../icons.jsx';
+import { PromoBar } from '../components/PromoBar.jsx';
 
 const EMAIL = 'yvwvy@ya.ru';
 const PHONE = '+79507678575';
@@ -99,6 +100,7 @@ export default function Services() {
   return (
     <div className="page services-page">
       <nav className="crumbs" aria-label="Хлебные крошки"><a href="/" onClick={go('/')}>AI-ИД</a><span>/</span><span>Услуги и стоимость</span></nav>
+      <PromoBar />
 
       <header className="services-hero">
         <div>
@@ -112,7 +114,7 @@ export default function Services() {
         </div>
         <aside className="services-hero-card" aria-label="Коротко об условиях">
           <Sparkle size={22} />
-          <span className="services-hero-card-kicker">Стоимость</span>
+          <span className="services-hero-card-kicker">Стоимость · акция до 14 января</span>
           <strong>50 000 ₽</strong>
           <span>исполнительная документация под ключ</span>
           <span className="services-hero-card-note"><Lamp tone="ok" size={6} /> Консультация и аудит — бесплатно</span>

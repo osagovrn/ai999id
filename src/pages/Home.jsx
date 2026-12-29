@@ -3,6 +3,7 @@ import { useAtlas } from '../context.js';
 import { volumeHref as volumeLink } from '../volumeLinks.js';
 import { useMedia } from '../useMedia.js';
 import { Icon, Sparkle, GoldButton, Lamp } from '../icons.jsx';
+import { PromoBar } from '../components/PromoBar.jsx';
 
 const SUB = {
   acts: 'АОСР, АКТЫ СКРЫТЫХ РАБОТ',
@@ -240,6 +241,7 @@ function CommandHero({ project: p, projects, onVolume, onAssemble, navigate }) {
         </div>
 
         <div className="home-notice-stack">
+          <PromoBar />
           <HomeNotice />
           <HomeHelp />
         </div>
@@ -292,6 +294,7 @@ function CompactHero({ project: p, projects, selectedPid, onSelect, onVolume, on
       </div>
       <div className="compact-hud">
         <HomeHelp compact />
+        <PromoBar compact />
         <h1>Город документов. <em>Один точный свод.</em></h1>
         <p className="compact-lead">Опись, рабочая документация и реестр сертификатов — независимые тома. Это демонстрационный пример: соберите нужный том отдельно или сшейте выбранные в сводную ИД.</p>
         <div className="compact-actions">
