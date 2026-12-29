@@ -37,7 +37,7 @@
     },
     {
       "name": "search_certificates",
-      "seconds": 0.46,
+      "seconds": 0.35,
       "stats": {
         "items": 9,
         "matched": 8,
@@ -82,7 +82,7 @@
     },
     {
       "name": "build",
-      "seconds": 0.81,
+      "seconds": 0.59,
       "pages": 9,
       "registryPages": 1,
       "quality": 80,
@@ -115,7 +115,7 @@
     {
       "name": "pdf_zip",
       "pdf_bytes": 218669,
-      "zip_bytes": 393286,
+      "zip_bytes": 393273,
       "zip_entries": 7
     },
     {
@@ -164,8 +164,8 @@
         "5"
       ],
       "links": [
-        "/api/tom3/download/tom3-20261229-094809-c89da.pdf",
-        "/api/tom3/download/tom3-20261229-094809-c89da.zip"
+        "/api/tom3/download/tom3-20261229-121903-863b5.pdf",
+        "/api/tom3/download/tom3-20261229-121903-863b5.zip"
       ]
     },
     {

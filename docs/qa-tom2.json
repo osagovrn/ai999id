@@ -10,7 +10,7 @@
         "04_Без_штампа.pdf",
         "05_Схема_с_сеткой.pdf"
       ],
-      "seconds": 1.94
+      "seconds": 1.63
     },
     {
       "name": "signatory_parse",
@@ -41,7 +41,7 @@
     },
     {
       "name": "build_grid",
-      "seconds": 3.13,
+      "seconds": 1.72,
       "pages": 7,
       "stamps": {
         "found": 4,
@@ -55,7 +55,7 @@
     {
       "name": "volume_pdf_zip",
       "pdf_bytes": 2264813,
-      "zip_bytes": 2433383,
+      "zip_bytes": 2433379,
       "zip_entries": 7
     },
     {
