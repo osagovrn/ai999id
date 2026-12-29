@@ -89,7 +89,7 @@ export function Header() {
               <span className="drawer-eyebrow">Навигация</span>
               <nav className="drawer-nav">
                 {NAV.map(([to, label, key], i) => (
-                  <a key={key} href={to} className={isActiveNav(route, key) ? 'is-active' : ''} onClick={go(to)}>
+                  <a key={key} href={to} className={`${isActiveNav(route, key) ? 'is-active' : ''}${key === 'services' ? ' nav-blink' : ''}`} onClick={go(to)}>
                     <span>{String(i + 1).padStart(2, '0')}</span>
                     <b>{label}</b>
                     <Icon name="arrow" size={17} />
@@ -136,7 +136,7 @@ export function Footer() {
         <div className="footer-col">
           <span className="footer-col-title">Пульт</span>
           <a href="/" onClick={go('/')}>Командный центр</a>
-          <a href="/services" onClick={go('/services')}>Услуги и стоимость</a>
+          <a href="/services" onClick={go('/services')} className="footer-blink">Услуги и стоимость</a>
           <a href="/projects" onClick={go('/projects')}>Объекты</a>
           <a href="/audit" onClick={go('/audit')}>ИИ-аудит</a>
         </div>

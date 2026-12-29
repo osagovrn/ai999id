@@ -1370,6 +1370,7 @@ img{max-width:100%}
 .home-help--compact{width:min(520px,100%);padding:11px 14px 10px;border-radius:14px}
 .compact-hud>.home-help{margin-bottom:15px;max-width:520px}
 .home-help--compact .home-help-phone{min-height:38px;font-size:15px;padding:0 2px}
+.home-help--compact .home-help-more{min-height:34px;padding:4px 8px;font-size:9.5px}
 .home-help--compact .home-help-badge{font-size:8.5px}
 .home-help--compact .home-help-sections{font-size:10px}
 .home-notice--compact{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(calc(100% - 24px),330px);max-width:calc(100% - 24px);white-space:normal;padding:8px 12px 7px;font-size:9.5px;z-index:3;gap:5px;border-radius:14px}
@@ -1801,8 +1802,19 @@ img{max-width:100%}
 }
 
 /* ─── Услуги, стоимость и заявка ─── */
-.home-help-more{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(213,177,106,.35);padding-bottom:2px;white-space:nowrap}
+.home-help-more{display:inline-flex;align-items:center;justify-content:center;min-height:24px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(213,177,106,.35);padding:2px 3px;white-space:nowrap;pointer-events:auto;cursor:pointer;animation:homeHelpBlink 2.1s ease-in-out infinite}
 .home-help-more:hover,.home-help-more:focus-visible{color:var(--gold-hi);border-color:var(--gold-hi)}
+@keyframes homeHelpBlink{
+  0%,100%{color:var(--gold);border-color:rgba(213,177,106,.35);text-shadow:0 0 0 transparent;opacity:1}
+  50%{color:#fff3cf;border-color:var(--gold-hi);text-shadow:0 0 12px rgba(240,214,155,.7);opacity:.68}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-help-more{animation:none}
+}
+.drawer-nav a.nav-blink,.footer-col a.footer-blink{animation:homeHelpBlink 2.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .drawer-nav a.nav-blink,.footer-col a.footer-blink{animation:none}
+}
 .services-page a{color:var(--gold)}
 .services-page a.btn{color:#2b2114}
 .services-page a.btn-ghost{color:var(--text)}
