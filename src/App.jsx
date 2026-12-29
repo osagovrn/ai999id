@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy } from 'react';
 import { api } from './api.js';
+import { StaticNotice } from './components/StaticNotice.jsx';
 import { AtlasContext } from './context.js';
 import { Header, Footer, AssembleOverlay } from './components/Layout.jsx';
 import { LoadingState, ErrorState } from './components/States.jsx';
@@ -176,6 +177,7 @@ export default function App() {
   return (
     <AtlasContext.Provider value={ctx}>
       {!(loading && projects.length===0) && !(loadError && projects.length===0) && <Header/>}
+      <StaticNotice/>
       <main><Suspense fallback={<LoadingState/>}>{page}</Suspense></main>
       {projects.length>0 && <Footer/>}
       <AssembleOverlay/>

@@ -1832,6 +1832,10 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   .promo-bar{animation:none}
 }
+
+.static-notice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#12110e;color:var(--text-2);font-size:11px;line-height:1.45;text-align:center}
+.static-notice-badge{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid rgba(213,177,106,.5);border-radius:999px;color:var(--gold);font-size:8.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.static-notice a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 .services-page a{color:var(--gold)}
 .services-page a.btn{color:#2b2114}
 .services-page a.btn-ghost{color:var(--text)}

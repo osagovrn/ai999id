@@ -261,6 +261,14 @@ python scripts\verify_school_id.py
 - **SPA и Яндекс.** Страницы рендерятся JavaScript (React), поэтому роботу может понадобиться больше времени; серверные мета-теги, статический fallback, `sitemap.xml` и `robots.txt` уже есть. Если понадобится максимальная скорость индексации — следующий шаг — пререндер (SSR/статическая генерация), сейчас не внедрялся.
 - **QA SEO.** `python scripts\qa_seo.py` проверяет `robots.txt`, `sitemap.xml`, серверные мета-теги, canonical, OG/Twitter, JSON-LD, 404, noindex технических страниц и API, заголовки вкладки после React и статический fallback без JavaScript; отчёт — `docs/qa-seo.json`, успех — `SEO_QA_OK`.
 
+## Публикация на GitHub Pages (статическая витрина)
+
+- **Сейчас сайт публикуется на GitHub Pages** по домену `https://ai999id.ru` (репозиторий `osagovrn/ai999id`, ветка `main`, workflow `.github/workflows/pages.yml`). Сборка идёт с `VITE_STATIC_DEMO=1`.
+- **Что работает без сервера:** главная, каталог и карточка объекта, ИИ-аудит, методика, архив (просмотр), страница услуг `/services` с формой заявки (mailto на `yvwvy@ya.ru`), контакты, политика `/privacy`, индексация и SEO. Данные для этих страниц берутся из встроенного снимка `src/staticData.json` (сгенерирован из локального API).
+- **Что требует сервера:** онлайн-сборка ТОМ 1–3, OCR, замена штампов, генерация PDF/ZIP, скачивание готовых PDF. В статическом режиме на страницах показывается баннер «Демо-версия: онлайн-сборка PDF/OCR пока недоступна», а API-операции возвращают понятное сообщение. Для полного функционала нужен Python-сервер (см. раздел Docker ниже).
+- **Прямые маршруты:** `scripts/pages-routes.mjs` после сборки создаёт `dist/<route>/index.html` с индивидуальными title/description/canonical/OG и JSON-LD для всех ключевых страниц; `404.html` — noindex-заглушка. `robots.txt` и `sitemap.xml` на Pages отдаются статически из `dist` (их генерирует сервер только при локальном/серверном запуске; для Pages положить статические файлы в `public/` — см. примечание ниже).
+- **Важно про `/robots.txt` и `/sitemap.xml`:** они динамические в FastAPI; на GitHub Pages без файлов в `dist` их не будет. Перед публикацией в static-режиме workflow должен создать их — это делает `scripts/pages-routes.mjs` (см. код).
+
 ## Деплой: ai999id.ru на Beget + GitHub
 
 - **Домен:** `ai999id.ru` (регистратор/ DNS — Beget). Canonical, `sitemap.xml`, `robots.txt` и JSON-LD по умолчанию строятся от `https://ai999id.ru`; в подвале сайта указан домен.
@@ -286,7 +294,7 @@ python scripts\verify_school_id.py
 id-site/
   index.html, package.json, vite.config.js
   Dockerfile, docker-compose.yml, Caddyfile, requirements.txt, .env.example, DEPLOY.md
-  .github/workflows/  ci.yml, docker-publish.yml
+  .github/workflows/  ci.yml, docker-publish.yml, pages.yml
   public/
     assets/  city-command.webp (1344×704), city-mobile.webp (490×586),
              city-detail.webp, маски линий, tom1-ai-bg.webp (1344×704),
@@ -300,9 +308,11 @@ id-site/
     components/Layout.jsx, States.jsx (+ неиспользуемые старые компоненты)
     pages/Home.jsx, Projects.jsx, Project.jsx, Volume.jsx, Audit.jsx,
           Library.jsx, Archive.jsx, Services.jsx, Privacy.jsx, Tom1AI.jsx
+    staticData.json — снимок данных объектов/методики/архива для GitHub Pages
+    components/StaticNotice.jsx — баннер демо-режима; components/PromoBar.jsx — акция
   server/main.py, server/make_seed.py, server/data/projects.json
   scripts/build_school_demo.py, verify_school_id.py, qa_screens.py, qa_flows.py,
-          qa_tom1.py, qa_tom1_ocr.py, qa_acts_engine.py, qa_seo.py, qa_services.py, make_tom1_lamps.py, make_previews.py
+          qa_tom1.py, qa_tom1_ocr.py, qa_acts_engine.py, qa_seo.py, qa_services.py, make_tom1_lamps.py, make_previews.py, pages-routes.mjs
   docs/reference/   исходные референсы, tom1-lamps-off.jpg / tom1-lamps-on.jpg, overlay-boxes.json
   docs/screens/     актуальные скриншоты школы
   docs/qa-report.json, docs/qa-flows.json
