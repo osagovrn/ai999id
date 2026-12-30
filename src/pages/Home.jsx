@@ -67,6 +67,7 @@ const BOX = {
   acts: [225, 159, 160, 64],
   schemes: [966, 151, 169, 64],
   center: [557, 206, 231, 50],
+  creator: [557, 470, 231, 42],
   certificates: [1005, 497, 213, 66],
   audit: [18, 578, 292, 121],
   object: [1115, 709, 206, 38],
@@ -212,6 +213,11 @@ function CommandHero({ project: p, projects, onVolume, onAssemble, navigate }) {
             <b>СВОДНАЯ ИД</b>
             <span>ИТОГОВЫЙ КОМПЛЕКС • ГОТОВ К ВЫГРУЗКЕ</span>
           </button>
+          <a className="cmd-creator" style={place(BOX.creator)} href="https://greendew.ru/" target="_blank" rel="noopener noreferrer"
+            aria-label="Сайт создаёт GREENDEW — greendew.ru (откроется в новой вкладке)">
+            <span>САЙТ СОЗДАЁТ:</span>
+            <b>GREENDEW</b>
+          </a>
 
           <a className="cmd-audit" href="/audit" style={place(BOX.audit)} onClick={go('/audit')}>
             <div className="cmd-audit-head"><b>AI-АУДИТ: РД / СНИП / СП</b><span><i className="hud-lamp hud-lamp--ok" /><i className="hud-lamp hud-lamp--warn" /></span></div>
@@ -290,6 +296,11 @@ function CompactHero({ project: p, projects, selectedPid, onSelect, onVolume, on
           <b>СВОДНАЯ ИД</b>
           <span>ИТОГОВЫЙ КОМПЛЕКС • ГОТОВ К ВЫГРУЗКЕ</span>
         </button>
+        <a className="compact-creator" href="https://greendew.ru/" target="_blank" rel="noopener noreferrer"
+          aria-label="Сайт создаёт GREENDEW — greendew.ru (откроется в новой вкладке)">
+          <span>САЙТ СОЗДАЁТ:</span>
+          <b>GREENDEW</b>
+        </a>
         <HomeNotice className="home-notice--compact" />
       </div>
       <div className="compact-hud">

@@ -1936,3 +1936,32 @@ img{max-width:100%}
   .services-fix-price{font-size:28px}
   .services-hero-card strong{font-size:36px}
 }
+
+/* ─── Автор сайта: золотая табличка на главной ─── */
+.cmd-creator{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;border:1px solid rgba(255,243,201,.95);border-radius:calc(6*var(--u));overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(180deg,#fff5cc 0%,#f1d48e 26%,#d1a658 58%,#9b6d2e 100%);box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.5),0 0 calc(16*var(--u)) rgba(244,208,130,.4),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(74,45,12,.45);pointer-events:auto;cursor:pointer;animation:creatorBlink 2.2s ease-in-out infinite;transition:filter .18s}
+.cmd-creator:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:38%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.78) 50%,transparent 100%);transform:skewX(-22deg);animation:creatorSheen 3.2s linear infinite;pointer-events:none;z-index:1}
+.cmd-creator span,.cmd-creator b{position:relative;z-index:2}
+.cmd-creator span{font-family:var(--sans);font-size:calc(7.2*var(--u));font-weight:800;letter-spacing:.15em;line-height:1;text-transform:uppercase;color:#3a250b;white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,219,.65)}
+.cmd-creator b{font-family:var(--hud);font-size:calc(17.2*var(--u));font-weight:700;letter-spacing:.14em;line-height:1;color:#221407;white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,219,.7)}
+.cmd-creator:hover,.cmd-creator:focus-visible{filter:brightness(1.1);text-decoration:none;color:#221407;outline:none}
+.cmd-creator:focus-visible{box-shadow:0 0 0 calc(3*var(--u)) rgba(255,231,160,.55),0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.5)}
+.compact-creator{position:absolute;left:18%;top:58.5%;width:64%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;padding:1.35cqw 1cqw 1.15cqw;border:1px solid rgba(255,243,201,.95);border-radius:1.4cqw;overflow:hidden;isolation:isolate;text-align:center;text-decoration:none;background:linear-gradient(180deg,#fff5cc 0%,#f1d48e 26%,#d1a658 58%,#9b6d2e 100%);box-shadow:0 1.4cqw 3.4cqw rgba(0,0,0,.42),0 0 3cqw rgba(244,208,130,.42),inset 0 1px 0 rgba(255,255,255,.85);animation:compactCreatorBlink 2.2s ease-in-out infinite;z-index:2}
+.compact-creator:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.78),transparent);transform:skewX(-22deg);animation:creatorSheen 3.2s linear infinite;pointer-events:none;z-index:1}
+.compact-creator span,.compact-creator b{position:relative;z-index:2}
+.compact-creator span{font-family:var(--sans);font-size:clamp(5.2px,1.55cqw,9px);font-weight:800;letter-spacing:.14em;line-height:1;text-transform:uppercase;color:#3a250b;white-space:nowrap}
+.compact-creator b{font-family:var(--hud);font-size:clamp(12px,4.2cqw,22px);font-weight:700;letter-spacing:.14em;line-height:1;color:#221407;white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,219,.7)}
+.dev-badge--creator{border-color:rgba(240,214,155,.6);background:linear-gradient(180deg,rgba(240,214,155,.2),rgba(240,214,155,.06))}
+.dev-badge--creator b{font-family:var(--hud);font-size:11px;font-weight:700;letter-spacing:.12em;color:#ffe6ae;text-shadow:0 0 10px rgba(240,214,155,.35)}
+@keyframes creatorBlink{
+  0%,100%{border-color:rgba(255,243,201,.88);box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.5),0 0 calc(12*var(--u)) rgba(244,208,130,.35),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(74,45,12,.45)}
+  50%{border-color:#fff9df;box-shadow:0 calc(6*var(--u)) calc(22*var(--u)) rgba(0,0,0,.55),0 0 calc(30*var(--u)) rgba(255,215,130,.85),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(74,45,12,.45)}
+}
+@keyframes creatorSheen{0%{left:-75%} 42%,100%{left:135%}}
+@keyframes compactCreatorBlink{
+  0%,100%{border-color:rgba(255,243,201,.88);box-shadow:0 1.4cqw 3.4cqw rgba(0,0,0,.42),0 0 2.4cqw rgba(244,208,130,.38),inset 0 1px 0 rgba(255,255,255,.85)}
+  50%{border-color:#fff9df;box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.48),0 0 5.6cqw rgba(255,215,130,.85),inset 0 1px 0 rgba(255,255,255,.95)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cmd-creator,.compact-creator{animation:none}
+  .cmd-creator:after,.compact-creator:after{animation:none;display:none}
+}

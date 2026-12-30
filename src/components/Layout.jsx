@@ -155,10 +155,10 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 AI-ИД · Все права защищены</span>
-        <a className="dev-badge" href="https://greendew.ru/" target="_blank" rel="noopener noreferrer"
-          aria-label="Сайт разработан — Greendew.ru (откроется в новой вкладке)">
-          <span>Сайт разработан</span>
-          <b>Greendew.ru</b>
+        <a className="dev-badge dev-badge--creator" href="https://greendew.ru/" target="_blank" rel="noopener noreferrer"
+          aria-label="Сайт создаёт GREENDEW — greendew.ru (откроется в новой вкладке)">
+          <span>САЙТ СОЗДАЁТ:</span>
+          <b>GREENDEW</b>
           <Icon name="arrowUp" size={12} />
         </a>
         <span>Собрать систему, а не набор файлов</span>
